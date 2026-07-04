@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}W++ Scanner — Lexical Analyzer{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Lexical Analyzer <span class="tag">Phase 1</span></h1>
+  <p class="page-desc">
+    Tokenizes W++ source code into keywords, identifiers, literals,
+    operators, delimiters, and comments.
+  </p>
+</div>
+
+<!-- Editor + Controls -->
+<div class="editor-panel">
+  <div class="editor-header">
+    <span class="editor-label">Source Code</span>
+    <div class="editor-controls">
+      <button class="btn-sm" onclick="loadSample('scanner')">Load Sample</button>
+      <button class="btn-sm" onclick="triggerFileInput('file-input-scanner')">Attach File</button>
+      <button class="btn-sm btn-clear" onclick="clearEditor('scanner-code')">Clear</button>
+    </div>
+  </div>
+  <input type="file" id="file-input-scanner" accept=".wpp" style="display:none;" onchange="handleFileUpload(event, 'scanner-code')">
+  <textarea id="scanner-code" class="code-editor" spellcheck="false"
+            placeholder="Enter W++ source code here..."></textarea>
+  <div class="editor-footer">
+    <button class="btn btn-primary full-btn" onclick="runScanner()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2">
+        <polygon points="5 3 19 12 5 21 5 3"/>
+      </svg>
+      Run Scanner
+    </button>
+  </div>
+</div>
+
+<!-- Output Section (hidden until scan runs) -->
+<div id="scanner-output" class="output-section" style="display:none;">
+
+  <!-- Summary Cards -->
+  <div class="section-title">Summary</div>
+  <div id="summary-cards" class="summary-grid"></div>
+
+  <!-- Token Table -->
+  <div class="section-title">Token Table</div>
+  <div class="table-wrap">
+    <table class="data-table" id="token-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Lexeme</th>
+          <th>Token Type</th>
+          <th>Line</th>
+        </tr>
+      </thead>
+      <tbody id="token-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- Two-column stats row -->
+  <div class="stats-row">
+    <!-- Keyword Statistics -->
+    <div class="stat-box">
+      <div class="section-title">Keyword Statistics</div>
+      <div id="keyword-stats"></div>
+    </div>
+
+    <!-- Token Category Breakdown -->
+    <div class="stat-box">
+      <div class="section-title">Token Category Breakdown</div>
+      <div id="category-breakdown"></div>
+    </div>
+  </div>
+
+  <!-- Line-wise Token Distribution -->
+  <div class="section-title">Line-wise Token Distribution</div>
+  <div id="line-dist" class="line-dist-grid"></div>
+
+</div>
+
+<!-- Loading spinner -->
+<div id="scanner-loading" class="loading" style="display:none;">
+  <div class="spinner"></div>
+  <span>Scanning…</span>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+{% endblock %}

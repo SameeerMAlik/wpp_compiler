@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}W++ Parser — Syntax Analyzer{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Syntax Analyzer <span class="tag">Phase 2</span></h1>
+  <p class="page-desc">
+    Recursive-descent parser with parse tree, symbol table,
+    error detection, and compilation summary.
+  </p>
+</div>
+
+<!-- Editor -->
+<div class="editor-panel">
+  <div class="editor-header">
+    <span class="editor-label">Source Code</span>
+    <div class="editor-controls">
+      <button class="btn-sm" onclick="loadSample('parser')">Load Sample</button>
+      <button class="btn-sm" onclick="triggerFileInput('file-input-parser')">Attach File</button>
+      <button class="btn-sm btn-clear" onclick="clearEditor('parser-code')">Clear</button>
+    </div>
+  </div>
+  <input type="file" id="file-input-parser" accept=".wpp" style="display:none;" onchange="handleFileUpload(event, 'parser-code')">
+  <textarea id="parser-code" class="code-editor" spellcheck="false"
+            placeholder="Enter W++ source code here..."></textarea>
+  <div class="editor-footer">
+    <button class="btn btn-primary full-btn" onclick="runParser()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2">
+        <polygon points="5 3 19 12 5 21 5 3"/>
+      </svg>
+      Run Parser
+    </button>
+  </div>
+</div>
+
+<!-- Output -->
+<div id="parser-output" class="output-section" style="display:none;">
+
+  <!-- Compilation Summary -->
+  <div class="section-title">Compilation Summary</div>
+  <div id="compile-summary" class="summary-grid"></div>
+
+  <!-- Tab Bar -->
+  <div class="tab-bar">
+    <button class="tab active" data-tab="errors-tab">
+      Error Report <span id="err-badge" class="badge"></span>
+    </button>
+    <button class="tab" data-tab="symbols-tab">Symbol Table</button>
+    <button class="tab" data-tab="tree-tab">Parse Tree</button>
+    <button class="tab" data-tab="lines-tab">Line Analysis</button>
+    <button class="tab" data-tab="tokens-tab">Token Stream</button>
+  </div>
+
+  <!-- ── Errors Tab ── -->
+  <div id="errors-tab" class="tab-content active">
+    <div class="section-title">Error Report</div>
+    <div id="error-list"></div>
+  </div>
+
+  <!-- ── Symbol Table Tab ── -->
+  <div id="symbols-tab" class="tab-content">
+    <div class="section-title">Symbol Table</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Identifier</th>
+            <th>Datatype</th>
+            <th>Scope</th>
+            <th>Value</th>
+            <th>Line</th>
+          </tr>
+        </thead>
+        <tbody id="symbol-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Parse Tree Tab ── -->
+  <div id="tree-tab" class="tab-content">
+    <div class="section-title">Parse Tree</div>
+    <div id="parse-tree" class="parse-tree-box"></div>
+  </div>
+
+  <!-- ── Line Analysis Tab ── -->
+  <div id="lines-tab" class="tab-content">
+    <div class="section-title">Line-by-Line Analysis</div>
+    <div id="line-analysis"></div>
+  </div>
+
+  <!-- ── Token Stream Tab ── -->
+  <div id="tokens-tab" class="tab-content">
+    <div class="section-title">Token Stream</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>#</th><th>Lexeme</th><th>Token Type</th><th>Line</th></tr>
+        </thead>
+        <tbody id="parser-token-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Loading -->
+<div id="parser-loading" class="loading" style="display:none;">
+  <div class="spinner"></div>
+  <span>Parsing…</span>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/parser.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,49 @@
+// W++ Language Sample Program
+// This file demonstrates W++ language syntax and features
+/* Multi-line comment:
+   This sample program showcases various W++ language constructs
+   including variable declarations, control flow, and operators
+*/
+
+int main(){
+    // Variable declarations with different data types
+    int count = 10;
+    float pi = 3.14;
+    char grade = 'A';
+    string message = "Hello W++ World";
+    double balance = 1000.50;
+    long bigNumber = 999999;
+    
+    // Arithmetic operations
+    int result = count + 5;
+    int product = count * 2;
+    int division = count / 2;
+    
+    // Comparison and increment operators
+    if(count > 5){
+        count++;
+    } else {
+        count--;
+    }
+    
+    // While loop
+    while(count > 0){
+        count = count - 1;
+    }
+    
+    // For loop (compound assignment)
+    int sum = 0;
+    int i = 0;
+    while(i < 10){
+        sum += i;
+        i++;
+    }
+    
+    // Logical conditions
+    if(pi >= 3.0){
+        result = 100;
+    }
+    
+    // Return statement
+    return 0;
+}
